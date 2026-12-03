@@ -261,6 +261,77 @@
     color: #E5F3F3;
 }
 
+/* Кнопка «Подробнее» в шаге */
+.about-step-more {
+    margin-top: 16px;
+    padding: 10px 22px;
+    font-size: 0.875rem;
+}
+
+.about-step-last .about-step-more {
+    background-color: #FFFFFF;
+}
+
+/* МОДАЛЬНОЕ ОКНО: скрыто, пока нет класса open */
+.about-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background-color: rgba(22, 54, 71, 0.65);
+}
+
+.about-modal.open {
+    display: flex;
+}
+
+.about-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 36px 32px;
+    border-radius: 26px;
+    background-color: #FFFFFF;
+    box-shadow: 0 24px 60px rgba(22, 54, 71, 0.35);
+}
+
+.about-modal-box h3 {
+    margin-bottom: 16px;
+    padding-right: 36px;
+    font-size: 1.35rem;
+    color: #163647;
+}
+
+.about-modal-box p {
+    line-height: 1.8;
+    color: #647782;
+}
+
+.about-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFF3D7;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #163647;
+    cursor: pointer;
+}
+
+.about-modal-close:hover {
+    background-color: #F2B33D;
+}
+
 /* ПЛАНШЕТ: до 1023px */
 @media (max-width: 1023px) {
     .about-history,
@@ -314,5 +385,8 @@
     .about-steps { gap: 14px; }
     .about-step { gap: 14px; padding: 20px; border-radius: 22px; }
     .about-step:hover { transform: none; }
+
+    .about-modal-box { padding: 36px 22px 24px; border-radius: 22px; }
+    .about-modal-box h3 { font-size: 1.15rem; }
     .about-step-number { width: 44px; height: 44px; font-size: 0.95rem; }
 }

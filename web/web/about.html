@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/about.css" rel="stylesheet"/>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/about.js"></script>
   <!-- 3-Адам: стили для этой страницы — css/about.css -->
  </head>
  <body>
@@ -144,6 +146,9 @@
                                 бюджет и что для вас идеальный отдых. Никаких
                                 готовых шаблонов.
         </p>
+        <button class="button about-step-more" type="button" data-title="Слушаем, а не продаём" data-text="Первый разговор занимает 20–30 минут, по телефону или в офисе. Мы спрашиваем, куда хочется, с кем вы едете, сколько дней у вас есть и какой бюджет. Пока вы не рассказали, что для вас идеальный отдых, мы ничего не предлагаем.">
+         Подробнее
+        </button>
        </div>
       </li>
       <li class="about-step">
@@ -158,6 +163,9 @@
          Предлагаем два-три маршрута с понятной разницей в цене
                                 и впечатлениях, чтобы вы выбирали, а не гадали.
         </p>
+        <button class="button about-step-more" type="button" data-title="Подбираем варианты" data-text="Мы собираем два-три маршрута и показываем, чем они отличаются по цене, перелёту, отелю и впечатлениям. Вы сравниваете и выбираете сами, а мы отвечаем на вопросы и убираем лишнее.">
+         Подробнее
+        </button>
        </div>
       </li>
       <li class="about-step">
@@ -172,6 +180,9 @@
          Называем итоговую стоимость сразу: перелёт, отель,
                                 трансфер, страховка. Всё прописываем в договоре.
         </p>
+        <button class="button about-step-more" type="button" data-title="Считаем честно" data-text="Итоговая стоимость называется сразу: перелёт, отель, трансфер, страховка и сборы. Всё это прописывается в договоре, чтобы на месте не появились доплаты, о которых вам не говорили.">
+         Подробнее
+        </button>
        </div>
       </li>
       <li class="about-step">
@@ -186,6 +197,9 @@
          Напоминаем про документы, визы и страховку, делимся
                                 советами по погоде, одежде и местным правилам.
         </p>
+        <button class="button about-step-more" type="button" data-title="Готовим к поездке" data-text="Перед вылетом мы напоминаем про паспорт и визу, страховку и документы для детей. Присылаем памятку: погода, одежда, валюта, местные правила и полезные адреса.">
+         Подробнее
+        </button>
        </div>
       </li>
       <li class="about-step">
@@ -200,11 +214,25 @@
          Если что-то пошло не так в пути, вы пишете или звоните
                                 своему менеджеру, и мы решаем вопрос вместе с партнёрами.
         </p>
+        <button class="button about-step-more" type="button" data-title="Остаёмся на связи" data-text="Во время поездки у вас есть номер своего менеджера. Если рейс перенесли или в отеле что-то пошло не так, пишите или звоните, и мы решаем вопрос вместе с партнёрами.">
+         Подробнее
+        </button>
        </div>
       </li>
      </ol>
     </div>
    </section>
+   <div class="about-modal" id="about-modal">
+    <div aria-labelledby="about-modal-title" aria-modal="true" class="about-modal-box" role="dialog">
+     <button aria-label="Закрыть" class="about-modal-close" id="about-modal-close" type="button">
+      ×
+     </button>
+     <h3 id="about-modal-title">
+     </h3>
+     <p id="about-modal-text">
+     </p>
+    </div>
+   </div>
    <!-- 3-Адам: конец основной части страницы. -->
   </main>
   <!-- ОБЩИЙ FOOTER: 1-Адам. Одинаковый на всех страницах. -->
