@@ -349,6 +349,38 @@
     color: #E5F3F3;
 }
 
+/* Вступление к блоку «Как мы работаем» */
+.about-process-intro {
+    max-width: 620px;
+    margin: -16px 0 36px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #536B78;
+}
+
+/* Плашки-факты под текстом карточки */
+.about-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    list-style: none;
+}
+
+.about-facts li {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: #FFF3D7;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #163647;
+}
+
+.about-row-reverse .about-facts li {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #E5F3F3;
+}
+
 /* ПЛАНШЕТ: до 1023px */
 @media (max-width: 1023px) {
     .about-history,
@@ -357,6 +389,7 @@
     .about-title { font-size: 2.2rem; }
     .about-subtitle { font-size: 2rem; }
     .about-intro { margin-bottom: 44px; }
+    .about-process-intro { margin-bottom: 28px; }
 
     .about-row { gap: 28px; padding: 16px; }
     .about-photo { min-height: 220px; }
@@ -398,6 +431,9 @@
     }
 
     .about-heading { font-size: 1.3rem; margin-bottom: 12px; }
+    .about-facts { gap: 8px; margin-top: 16px; }
+    .about-facts li { font-size: 0.75rem; padding: 6px 12px; }
+    .about-process-intro { font-size: 1rem; margin: -8px 0 24px; }
 
     .about-steps { gap: 14px; }
     .about-step {

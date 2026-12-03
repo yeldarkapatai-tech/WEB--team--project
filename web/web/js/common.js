@@ -1,3 +1,4 @@
+// Бургер-меню: закрывается после клика по ссылке и по клавише Esc
 const burger = document.querySelector("#burger");
 const navLinks = document.querySelectorAll(".nav-link");
 

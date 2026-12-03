@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Горы над Алматы на рассвете">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E7A86"/>
+      <stop offset="0.6" stop-color="#BFE3E0"/>
+      <stop offset="1" stop-color="#FFF3D7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <circle cx="440" cy="150" r="46" fill="#F2B33D"/>
+  <circle cx="440" cy="150" r="70" fill="#F2B33D" opacity="0.22"/>
+  <ellipse cx="120" cy="90" rx="50" ry="12" fill="#FFFFFF" opacity="0.7"/>
+  <ellipse cx="160" cy="76" rx="36" ry="10" fill="#FFFFFF" opacity="0.7"/>
+  <ellipse cx="520" cy="70" rx="40" ry="10" fill="#FFFFFF" opacity="0.6"/>
+  <polygon points="0,300 110,170 190,250 280,130 390,260 470,200 600,290 600,400 0,400" fill="#3F9AA3" opacity="0.75"/>
+  <polygon points="280,130 250,172 272,165 285,185 300,160 318,176" fill="#FFFFFF" opacity="0.9"/>
+  <polygon points="0,340 90,250 170,310 260,230 360,320 450,260 600,330 600,400 0,400" fill="#0E5E6F"/>
+  <polygon points="260,230 238,258 255,254 266,268 280,250 292,262" fill="#FFFFFF" opacity="0.85"/>
+  <polygon points="0,380 140,330 260,372 400,336 600,376 600,400 0,400" fill="#163647"/>
+  <g transform="translate(70 70)" stroke="#163647" stroke-width="3" fill="none" opacity="0.85">
+    <circle cx="0" cy="0" r="30"/>
+    <polygon points="0,-24 6,0 0,24 -6,0" fill="#163647"/>
+    <polygon points="-24,0 0,-6 24,0 0,6" fill="none"/>
+  </g>
+</svg>

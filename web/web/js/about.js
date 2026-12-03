@@ -1,3 +1,4 @@
+// Модальное окно с подробностями шага
 const stepButtons = document.querySelectorAll(".about-step-button");
 const modal = document.querySelector("#about-modal");
 const modalTitle = document.querySelector("#about-modal-title");
