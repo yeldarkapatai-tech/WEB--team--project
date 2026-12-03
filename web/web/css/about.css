@@ -240,6 +240,94 @@
     color: #647782;
 }
 
+.about-step-button {
+    flex-shrink: 0;
+    align-self: center;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #FFF3D7;
+    color: #163647;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.about-step-button:hover {
+    background-color: #F2B33D;
+}
+
+.about-step-button:focus-visible,
+.about-modal-close:focus-visible {
+    outline: 3px solid #F2B33D;
+    outline-offset: 3px;
+}
+
+.about-modal {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(22, 54, 71, 0.72);
+}
+
+.about-modal.open {
+    display: flex;
+}
+
+.about-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    padding: 40px;
+    border: 1px solid #D8E6E6;
+    border-radius: 24px;
+    background-color: #FFFFFF;
+    box-shadow: 0 16px 48px rgba(24, 55, 70, 0.2);
+}
+
+.about-modal-content h2 {
+    margin: 0 40px 16px 0;
+    font-family: "Unbounded", Arial, sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: #163647;
+}
+
+.about-modal-content p {
+    line-height: 1.8;
+    color: #647782;
+}
+
+.about-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #FFF3D7;
+    color: #163647;
+    font: 700 1.5rem/1 "Manrope", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.about-modal-close:hover {
+    background-color: #F2B33D;
+}
+
+.about-modal-open {
+    overflow: hidden;
+}
+
 /* Последний шаг: тёмная градиентная карточка-финал */
 .about-step-last {
     border-color: transparent;
@@ -312,7 +400,17 @@
     .about-heading { font-size: 1.3rem; margin-bottom: 12px; }
 
     .about-steps { gap: 14px; }
-    .about-step { gap: 14px; padding: 20px; border-radius: 22px; }
+    .about-step {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 20px;
+        border-radius: 22px;
+    }
     .about-step:hover { transform: none; }
     .about-step-number { width: 44px; height: 44px; font-size: 0.95rem; }
+    .about-step-body { flex-basis: calc(100% - 58px); }
+    .about-step-button { margin-left: 58px; }
+    .about-modal { padding: 16px; }
+    .about-modal-content { padding: 32px 24px; }
+    .about-modal-content h2 { font-size: 1.15rem; }
 }

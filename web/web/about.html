@@ -145,6 +145,9 @@
                                 готовых шаблонов.
         </p>
        </div>
+       <button class="btn about-step-button" data-title="Слушаем, а не продаём" data-text="Сначала узнаём ваши пожелания, состав компании, бюджет и ожидания от отдыха. Так мы подбираем поездку под вас, а не под готовый шаблон." type="button">
+        Подробнее
+       </button>
       </li>
       <li class="about-step">
        <span class="about-step-number">
@@ -159,6 +162,9 @@
                                 и впечатлениях, чтобы вы выбирали, а не гадали.
         </p>
        </div>
+       <button class="btn about-step-button" data-title="Подбираем варианты" data-text="Мы сравниваем несколько подходящих маршрутов и объясняем, чем они отличаются по стоимости, отдыху и впечатлениям. Вы спокойно выбираете вариант, который подходит именно вам." type="button">
+        Подробнее
+       </button>
       </li>
       <li class="about-step">
        <span class="about-step-number">
@@ -173,6 +179,9 @@
                                 трансфер, страховка. Всё прописываем в договоре.
         </p>
        </div>
+       <button class="btn about-step-button" data-title="Считаем честно" data-text="До бронирования показываем состав поездки и её итоговую стоимость, включая перелёт, проживание, трансфер и страховку. Условия фиксируем в договоре." type="button">
+        Подробнее
+       </button>
       </li>
       <li class="about-step">
        <span class="about-step-number">
@@ -187,6 +196,9 @@
                                 советами по погоде, одежде и местным правилам.
         </p>
        </div>
+       <button class="btn about-step-button" data-title="Готовим к поездке" data-text="Перед вылетом напоминаем о документах и важных сроках, а также делимся полезными советами о погоде, одежде и правилах страны." type="button">
+        Подробнее
+       </button>
       </li>
       <li class="about-step">
        <span class="about-step-number">
@@ -201,10 +213,22 @@
                                 своему менеджеру, и мы решаем вопрос вместе с партнёрами.
         </p>
        </div>
+       <button class="btn about-step-button" data-title="Остаёмся на связи" data-text="Во время путешествия вы можете обратиться к своему менеджеру. Если возникнет вопрос, мы поможем разобраться и свяжемся с партнёрами на месте." type="button">
+        Подробнее
+       </button>
       </li>
      </ol>
     </div>
    </section>
+   <div aria-hidden="true" aria-labelledby="about-modal-title" aria-modal="true" class="about-modal" id="about-modal" role="dialog">
+    <div class="about-modal-content">
+     <button aria-label="Закрыть окно" class="btn about-modal-close" id="about-modal-close" type="button">
+      ×
+     </button>
+     <h2 id="about-modal-title"></h2>
+     <p id="about-modal-text"></p>
+    </div>
+   </div>
    <!-- 3-Адам: конец основной части страницы. -->
   </main>
   <!-- ОБЩИЙ FOOTER: 1-Адам. Одинаковый на всех страницах. -->
@@ -257,6 +281,8 @@
     </div>
    </div>
   </footer>
+  <script src="js/common.js"></script>
+  <script src="js/about.js"></script>
  </body>
 </html>
 
