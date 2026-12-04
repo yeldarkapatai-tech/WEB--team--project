@@ -6,10 +6,21 @@ const listElement = document.getElementById("tours-list");
 const searchInput = document.getElementById("tours-search");
 const filterButtons = document.querySelectorAll(".tours-filter");
 const emptyMessage = document.getElementById("tours-empty");
+const countElement = document.getElementById("tours-count");
+const resetButton = document.getElementById("tours-reset");
+const sortSelect = document.getElementById("tours-sort");
 
-// 2. Текущее состояние: выбранная категория и текст поиска
+// 2. Состояние: выбранная категория и текст поиска
 let activeCategory = "all";
 let searchText = "";
+let sortMode = "default";
+
+// Названия категорий: по ним тоже можно искать (например, «пляж»)
+const categoryNames = {
+    beach: "Пляжный отдых",
+    city: "Города",
+    nature: "Природа"
+};
 
 // Создаёт элемент с классом и текстом. textContent безопасен (не innerHTML).
 function createElementWithText(tag, className, text) {
@@ -55,25 +66,69 @@ function createCard(tour) {
     return card;
 }
 
-// Выбирает туры, подходящие под категорию и поиск
+// Приводит текст к единому виду: маленькие буквы, «ё» как «е», без пробелов по краям
+function normalizeText(text) {
+    return text.toLowerCase().replace(/ё/g, "е").trim();
+}
+
+// Один большой текст тура, в котором ищем: название, регион, описание, категория
+function getSearchableText(tour) {
+    return normalizeText(
+        [tour.name, tour.region, tour.description, categoryNames[tour.category]].join(" ")
+    );
+}
+
+// Тур подходит, если в его тексте есть КАЖДОЕ слово из запроса
+function matchesSearch(tour, query) {
+    if (query === "") {
+        return true;
+    }
+    const words = query.split(/\s+/);
+    const text = getSearchableText(tour);
+    return words.every((word) => text.includes(word));
+}
+
+// Выбирает туры, подходящие и под категорию, и под поиск
 function getVisibleTours() {
-    const query = searchText.trim().toLowerCase();
+    const query = normalizeText(searchText);
     return tours.filter((tour) => {
         const matchesCategory = activeCategory === "all" || tour.category === activeCategory;
-        const matchesSearch = tour.name.toLowerCase().includes(query)
-            || tour.region.toLowerCase().includes(query);
-        return matchesCategory && matchesSearch;
+        return matchesCategory && matchesSearch(tour, query);
     });
 }
 
-// Перерисовывает список и показывает сообщение, если ничего не найдено
+// Сортировка карточек (вторая функция): по цене и по названию, в обе стороны.
+// Работает с копией массива, поэтому исходные данные не меняются.
+function sortTours(list) {
+    const sorted = [...list];
+    if (sortMode === "price-asc") {
+        sorted.sort((a, b) => a.price - b.price);
+    } else if (sortMode === "price-desc") {
+        sorted.sort((a, b) => b.price - a.price);
+    } else if (sortMode === "name-asc") {
+        sorted.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    } else if (sortMode === "name-desc") {
+        sorted.sort((a, b) => b.name.localeCompare(a.name, "ru"));
+    }
+    return sorted;
+}
+
+// Перерисовывает список, счётчик и сообщение «ничего не найдено»
 function renderCards() {
-    const visibleTours = getVisibleTours();
+    const visibleTours = sortTours(getVisibleTours());
     listElement.textContent = "";
     visibleTours.forEach((tour) => {
         listElement.append(createCard(tour));
     });
+    countElement.textContent = "Найдено туров: " + visibleTours.length + " из " + tours.length;
     emptyMessage.classList.toggle("show", visibleTours.length === 0);
+}
+
+// Подсвечивает кнопку выбранной категории
+function setActiveButton(category) {
+    filterButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.category === category);
+    });
 }
 
 // 3. События
@@ -85,11 +140,26 @@ searchInput.addEventListener("input", () => {
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         activeCategory = button.dataset.category;
-        filterButtons.forEach((item) => {
-            item.classList.toggle("active", item === button);
-        });
+        setActiveButton(activeCategory);
         renderCards();
     });
+});
+
+// Выбор сортировки: запоминаем режим и перерисовываем
+sortSelect.addEventListener("change", () => {
+    sortMode = sortSelect.value;
+    renderCards();
+});
+
+// Сброс: очищаем поиск, сортировку и возвращаем категорию «Все»
+resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    searchText = "";
+    activeCategory = "all";
+    sortMode = "default";
+    sortSelect.value = "default";
+    setActiveButton("all");
+    renderCards();
 });
 
 // 4. Первый показ карточек при загрузке страницы

@@ -8,6 +8,7 @@ const tours = [
     { id: 4, name: "Турция", category: "beach", region: "Средиземноморье", meta: "7 ночей · «всё включено»", description: "Тёплое море, отель на первой линии и экскурсии по желанию.", price: 310000, image: "img/turkey.jpg" },
     { id: 5, name: "Грузия", category: "city", region: "Кавказ", meta: "5 дней · экскурсии", description: "Старый Тбилиси, горы и грузинское вино. Короткая поездка на выходные.", price: 195000, image: "img/georgia.jpg" },
     { id: 6, name: "Самарканд", category: "city", region: "Узбекистан", meta: "4 дня · скоростной поезд", description: "Площадь Регистан и восточные базары. Поездка с местным гидом.", price: 160000, image: "img/samarkand.jpg" },
-    { id: 7, name: "Кольсайские озёра", category: "nature", region: "Казахстан", meta: "3 дня · группа до 12 человек", description: "Три озера среди тянь-шаньских елей и треккинг к верхнему озеру.", price: 45000, image: "img/kolsay.jpg" },
+    { id: 7, name: "Кольсайские озёра", category: "nature", region: "Казахстан", meta: "3 дня · группа до 12 человек", description: "Три озера среди тянь-шаньских елей и треккинг к верхнему озеру.", price: 45000, image: "C:\Users\Асылбек\OneDrive\Desktop\WEB--team--project\web\web\img\kolsay (1).jpg" },
     { id: 8, name: "Чарынский каньон", category: "nature", region: "Казахстан", meta: "1 день · выезд из Алматы", description: "Красные скалы Долины замков и пикник на берегу реки Чарын.", price: 25000, image: "img/charyn.jpg" }
 ];
+
