@@ -1,4 +1,5 @@
-/* 1-Адам: ОБЩИЕ СТИЛИ. Один header и footer на все страницы команды. */
+/* Общие стили демо-сайта «Almaty Travel». В командном проекте используйте
+   существующий style.css вашей команды вместо этого примера. */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -45,7 +46,9 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 
 /* Общий header */
 .header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #FFFFFF;
     border-bottom: 1px solid #DCE7EA;
 }
@@ -70,6 +73,7 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 }
 .nav-link:hover, .nav-link.active { border-bottom-color: #F2B33D; }
 .header-phone { font-weight: 700; color: #0E5E6F; }
+.burger-checkbox { display: none; }
 .burger { display: none; }
 
 /* Общий footer */
@@ -101,8 +105,6 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
         flex-direction: column;
         gap: 6px;
         padding: 10px;
-        border: none;
-        background: none;
         cursor: pointer;
     }
     .burger span {
@@ -130,7 +132,7 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
         padding: 8px 0 16px;
     }
     .nav-link { display: block; padding: 14px 0; }
-    .nav.open { display: block; }
+    .burger-checkbox:checked ~ .nav { display: block; }
     .footer-inner {
         flex-direction: column;
         align-items: center;
@@ -139,8 +141,42 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
     .footer-col { align-items: center; }
 }
 
-/* Общая мелкая настройка адаптива для четырёх пунктов меню. */
-@media (max-width: 900px) and (min-width: 768px) {
-  .nav-list { gap: 18px; }
-  .logo { font-size: 1.3rem; }
+/* Keep the four navigation links comfortable on smaller desktop screens. */
+@media (min-width: 768px) and (max-width: 1200px) {
+    .header-phone { display: none; }
+    .nav-list { gap: 24px; }
+}
+
+/* Dark / Light theme */
+.theme-button {
+    padding: 8px 14px;
+    border: 1px solid #0E5E6F;
+    border-radius: 20px;
+    background: #F7FAFB;
+    color: #0E5E6F;
+    font: inherit;
+    cursor: pointer;
+}
+body.dark { background: #14232F; color: #E5F3F3; }
+.dark .header, .dark .nav, .dark .home-destinations,
+.dark .home-why-card { background: #203543; border-color: #405766; }
+.dark .home-hero { background: linear-gradient(120deg, #172B38, #253D49); }
+.dark .home-why, .dark .home-review { background: #14232F; }
+.dark .home-hero-title, .dark .home-section-title,
+.dark .home-why-card h3 { color: #F7FAFB; }
+.dark .logo, .dark .header-phone, .dark .home-eyebrow,
+.dark .home-section-title span, .dark .home-hero-title span,
+.dark .home-second-button { color: #8EDBDC; }
+.dark .home-hero-description, .dark .home-hero-details,
+.dark .home-destinations-intro, .dark .home-why-card p,
+.dark .home-review-quote, .dark .home-review-author { color: #C9D4DA; }
+.dark .burger span { background: #F7FAFB; }
+.dark .theme-button { background: #14232F; color: #F7FAFB; border-color: #8EDBDC; }
+@media (max-width: 767px) {
+    .header .logo { font-size: 1rem; }
+    .theme-button { padding: 6px 10px; }
+}
+@media (min-width: 768px) and (max-width: 1350px) {
+    .header-phone { display: none; }
+    .nav-list { gap: 18px; }
 }
