@@ -5,7 +5,6 @@
 Midterm 2 project — Fundamentals of Web Technologies (CSS 2001)  
 Topic: Multi-page responsive website for the travel agency Almaty Travel
 
-🔗 **Live site:** [insert GitHub Pages link]
 
 ## Team
 
