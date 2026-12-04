@@ -9,20 +9,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contacts.css">
+    <script src="js/common.js" defer></script>
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
             <a href="index.html" class="logo">Almaty Travel</a>
-            <input type="checkbox" id="burger" class="burger-checkbox">
-            <label for="burger" class="burger" aria-label="Открыть меню">
+            <button aria-label="Открыть меню" class="burger" id="burger" type="button">
                 <span></span>
                 <span></span>
                 <span></span>
-            </label>
+            </button>
 
-            <nav class="nav">
+            <nav class="nav" id="menu">
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link " aria-current="page">Главная</a></li>
                     <li><a href="tours.html" class="nav-link">Туры</a></li>

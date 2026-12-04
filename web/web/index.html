@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/home.css" rel="stylesheet"/>
+  <script src="js/common.js" defer></script>
   <!-- 1-Адам: стили для этой страницы — css/home.css -->
  </head>
  <body>
@@ -23,17 +24,16 @@
     <a class="logo" href="index.html">
      Almaty Travel
     </a>
-    <!-- Меню для телефона работает через CSS, без JavaScript. -->
-    <input class="burger-checkbox" id="burger" type="checkbox"/>
-    <label aria-label="Открыть меню" class="burger" for="burger">
+    <!-- Меню для телефона открывается через js/common.js -->
+    <button aria-label="Открыть меню" class="burger" id="burger" type="button">
      <span>
      </span>
      <span>
      </span>
      <span>
      </span>
-    </label>
-    <nav class="nav">
+    </button>
+    <nav class="nav" id="menu">
      <ul class="nav-list">
       <li>
        <a aria-current="page" class="nav-link active" href="index.html">

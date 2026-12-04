@@ -45,6 +45,7 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 
 /* Общий header */
 .header {
+    position: relative;
     background-color: #FFFFFF;
     border-bottom: 1px solid #DCE7EA;
 }
@@ -69,7 +70,6 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
 }
 .nav-link:hover, .nav-link.active { border-bottom-color: #F2B33D; }
 .header-phone { font-weight: 700; color: #0E5E6F; }
-.burger-checkbox { display: none; }
 .burger { display: none; }
 
 /* Общий footer */
@@ -101,6 +101,8 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
         flex-direction: column;
         gap: 6px;
         padding: 10px;
+        border: none;
+        background: none;
         cursor: pointer;
     }
     .burger span {
@@ -128,7 +130,7 @@ a:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offse
         padding: 8px 0 16px;
     }
     .nav-link { display: block; padding: 14px 0; }
-    .burger-checkbox:checked ~ .nav { display: block; }
+    .nav.open { display: block; }
     .footer-inner {
         flex-direction: column;
         align-items: center;
