@@ -14,6 +14,8 @@
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/tours.css" rel="stylesheet"/>
   <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/tours.js" defer></script>
   <!-- 2-Адам: стили для этой страницы — css/tours.css -->
  </head>
  <body>
@@ -79,170 +81,18 @@
       Море, большие города и древние площади. Выберите направление,
                     а даты, отель и перелёт мы подберём под вас.
      </p>
-     <div class="tours-list">
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Пляж и море в Таиланде" src="img/hero-thailand.jpg"/>
-        <span class="tours-tag">
-         Азия
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Таиланд
-        </h3>
-        <p class="tours-meta">
-         8 ночей · перелёт включён
-        </p>
-        <p class="tours-text">
-         Бирюзовые бухты, острова и спокойный пляжный отдых в тёплом море.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 420 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Дубай" src="img/dubai-backup.png"/>
-        <span class="tours-tag">
-         ОАЭ
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Дубай
-        </h3>
-        <p class="tours-meta">
-         6 ночей · отель 4★
-        </p>
-        <p class="tours-text">
-         Небоскрёбы, пляжи Джумейры и шопинг. Яркий отпуск в большом городе.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 380 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Майами" src="img/miami-backup.png"/>
-        <span class="tours-tag">
-         США
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Майами
-        </h3>
-        <p class="tours-meta">
-         8 ночей · перелёт с пересадкой
-        </p>
-        <p class="tours-text">
-         Океан, пальмы и атмосфера Саут-Бич. Для тех, кто мечтает о США.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 850 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Турции" src="img/turkey.jpg"/>
-        <span class="tours-tag">
-         Средиземноморье
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Турция
-        </h3>
-        <p class="tours-meta">
-         7 ночей · «всё включено»
-        </p>
-        <p class="tours-text">
-         Тёплое море, отель на первой линии и экскурсии по желанию.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 310 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Грузии" src="img/georgia.jpg"/>
-        <span class="tours-tag">
-         Кавказ
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Грузия
-        </h3>
-        <p class="tours-meta">
-         5 дней · экскурсии
-        </p>
-        <p class="tours-text">
-         Старый Тбилиси, горы и грузинское вино. Короткая поездка на выходные.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 195 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
-      <article class="tours-card">
-       <div class="tours-photo">
-        <img alt="Иллюстрация Самарканда" src="img/samarkand.jpg"/>
-        <span class="tours-tag">
-         Узбекистан
-        </span>
-       </div>
-       <div class="tours-body">
-        <h3 class="tours-name">
-         Самарканд
-        </h3>
-        <p class="tours-meta">
-         4 дня · скоростной поезд
-        </p>
-        <p class="tours-text">
-         Площадь Регистан и восточные базары. Поездка с местным гидом.
-        </p>
-        <div class="tours-foot">
-         <span class="tours-price">
-          от 160 000 ₸
-         </span>
-         <a class="button tours-button" href="contacts.html">
-          Оставить заявку
-         </a>
-        </div>
-       </div>
-      </article>
+     <div class="tours-controls">
+      <input aria-label="Поиск тура" class="tours-search" id="tours-search" placeholder="Найти тур, например Дубай" type="search"/>
+      <div class="tours-filters">
+       <button class="tours-filter active" data-category="all" type="button">Все</button>
+       <button class="tours-filter" data-category="beach" type="button">Пляжный отдых</button>
+       <button class="tours-filter" data-category="city" type="button">Города</button>
+       <button class="tours-filter" data-category="nature" type="button">Природа</button>
+      </div>
      </div>
+     <!-- Карточки создаёт js/tours.js из массива tours в js/data.js -->
+     <div class="tours-list" id="tours-list"></div>
+     <p class="tours-empty" id="tours-empty">Ничего не найдено. Попробуйте другой запрос.</p>
     </div>
    </section>
    <section class="tours-dates">
@@ -415,9 +265,6 @@
        </tbody>
       </table>
      </div>
-     <p class="tours-note">
-      Цены, даты и количество мест приведены как пример для учебного проекта.
-     </p>
     </div>
    </section>
    <!-- 2-Адам: конец основной части страницы. -->
